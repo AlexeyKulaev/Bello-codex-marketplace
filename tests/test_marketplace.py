@@ -36,7 +36,8 @@ def test_codex_manifest_shape_and_relative_paths():
     for field in ("displayName", "shortDescription", "longDescription", "developerName", "category"):
         assert manifest["interface"][field]
     assert manifest["interface"]["displayName"] == "Bello"
-    assert "hooks" not in manifest and "mcpServers" not in manifest and "apps" not in manifest
+    assert manifest["mcpServers"] == "./codex/mcp.json"
+    assert "hooks" not in manifest and "apps" not in manifest
     assert "[TODO:" not in json.dumps(manifest)
 
 
@@ -47,4 +48,6 @@ def test_no_legacy_updater_or_duplicate_client_skills():
     }
     assert not list(plugin.rglob("*.sh"))
     assert not list(plugin.rglob(".mcp.json"))
-    assert not list(plugin.rglob("hooks.json"))
+    # The one hooks file loads the line and the card into Claude Code; it runs no command.
+    assert [path.relative_to(plugin).as_posix() for path in plugin.rglob("hooks.json")] == ["claude-code/hooks.json"]
+    assert read_json("plugins/bello/claude-code/hooks.json")["hooks"] == {}
