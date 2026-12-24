@@ -3,7 +3,7 @@
 One shared plugin provides configuration advice and background delegation to
 [Bello](https://github.com/Makson179/Bello) from either client.
 
-This marketplace provides the **0.8.0 plugin** for both clients.
+This marketplace provides the **0.9.1 plugin** for both clients.
 The exact compatible Bello source commit is recorded in [bello-source.json](bello-source.json).
 
 ## Install
@@ -15,15 +15,15 @@ git clone --branch main https://github.com/AlexeyKulaev/Bello-codex-marketplace.
 cd Bello-marketplace
 ```
 
-Install Bello 0.8.0 with Python 3.11 or newer and configure its provider
+Install Bello 0.9.1 with Python 3.11 or newer and configure its provider
 credentials separately. For example, with `pipx`:
 
 ```bash
-pipx install "Bello==0.8.0"
+pipx install "Bello==0.9.1"
 bello doctor
 ```
 
-If Bello is already installed, update it to 0.8.0 before using this plugin.
+If Bello is already installed, update it to 0.9.1 before using this plugin.
 The plugin never installs, updates, or authenticates Bello on your behalf.
 
 Both clients use the marketplace name `bello-marketplace`.
