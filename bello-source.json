@@ -1,6 +1,6 @@
 {
   "repository": "Makson179/Bello",
-  "commit": "9988d69527d707f6bf4b65f6c9358f6889e0c941",
+  "commit": "3a249cfec81a166ad5f89a060e11fad2ba330b97",
   "plugin": "bello/plugins/bello",
   "tests": {
     "tests/upstream/test_config_advisor.py": "bello/dev/tests/test_config_advisor_060.py",
